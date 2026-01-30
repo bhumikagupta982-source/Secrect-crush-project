@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Secret Crush Café</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#120f14;
+  --accent:#e6b8c7;
+  --text:#f7edf1;
+  --muted:#c9b6bf;
+  --glow:0 0 25px rgba(230,184,199,0.4);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* Logo */
+.brand{
+  position:fixed;
+  top:20px;
+  left:28px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  z-index:1000;
+  cursor:pointer;
+  padding:8px 14px;
+  border-radius:40px;
+  background:rgba(18,15,20,0.85);
+  box-shadow:0 0 15px rgba(0,0,0,0.4);
+}
+.brand img{
+  width:64px;
+  transition:.4s;
+}
+.brand span{
+  font-family:'Playfair Display',serif;
+  font-size:1.25rem;
+  letter-spacing:1px;
+  color:var(--accent);
+  text-shadow:0 0 12px rgba(230,184,199,0.8);
+  white-space:nowrap;
+}
+.brand:hover img{
+  transform:scale(1.08) rotate(-4deg);
+  box-shadow:var(--glow);
+}
+
+/* Hero */
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+}
+.hero-text{
+  padding:160px 10%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.hero-text h1{
+  font-family:'Playfair Display',serif;
+  font-size:4rem;
+  line-height:1.1;
+  margin-bottom:22px;
+}
+.hero-text p{
+  color:var(--muted);
+  max-width:480px;
+  margin-bottom:40px;
+  font-size:1.05rem;
+}
+.btn{
+  padding:16px 48px;
+  border-radius:40px;
+  border:1px solid var(--accent);
+  color:var(--accent);
+  text-decoration:none;
+  width:max-content;
+  transition:.4s;
+}
+.btn:hover{
+  background:var(--accent);
+  color:#000;
+  box-shadow:var(--glow);
+}
+.hero-img{
+  background:url("https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+}
+
+/* Sections */
+section{padding:140px 10%;}
+h2{font-family:'Playfair Display',serif;font-size:2.8rem;margin-bottom:30px;}
+
+/* About */
+.about{background:#1a1620;}
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:center;
+}
+.about-grid img{
+  width:100%;
+  border-radius:30px;
+  transition:.4s;
+}
+.about-grid img:hover{
+  transform:scale(1.05);
+  box-shadow:var(--glow);
+}
+
+/* Menu */
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:40px;
+}
+.menu-item{
+  background:#201c25;
+  border-radius:26px;
+  overflow:hidden;
+  transition:.4s;
+}
+.menu-item:hover{
+  transform:translateY(-10px) scale(1.02);
+  box-shadow:var(--glow);
+}
+.menu-item img{width:100%;height:240px;object-fit:cover;}
+.menu-item div{padding:28px;}
+.menu-item h4{margin-bottom:8px;font-weight:500;}
+.price{color:var(--accent);}
+
+/* Experience */
+.experience{
+  background:url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+}
+.experience-box{
+  background:rgba(18,15,20,.7);
+  padding:80px;
+  border-radius:40px;
+  max-width:700px;
+}
+
+/* Gallery */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+.gallery-grid img{
+  width:100%;
+  height:340px;
+  object-fit:cover;
+  border-radius:26px;
+  transition:.4s;
+}
+.gallery-grid img:hover{
+  transform:scale(1.07);
+  box-shadow:var(--glow);
+}
+
+/* Review */
+.review{background:#1a1620;}
+.review-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+}
+.review-form{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  max-width:420px;
+}
+.review-form input,.review-form textarea{
+  padding:14px;
+  border-radius:12px;
+  border:none;
+  background:#241f2c;
+  color:white;
+}
+.review-form button{
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:var(--accent);
+  color:black;
+  cursor:pointer;
+  transition:.3s;
+}
+.review-form button:hover{box-shadow:var(--glow);}
+
+/* Stars */
+.stars{
+  display:flex;
+  gap:8px;
+  font-size:1.8rem;
+  cursor:pointer;
+}
+.stars span{color:#555;transition:.3s;}
+.stars span:hover,
+.stars span.active{
+  color:var(--accent);
+  text-shadow:0 0 12px var(--accent);
+}
+
+/* Booking */
+.booking{background:#1a1620;}
+.booking-form{
+  max-width:500px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.booking-form input,.booking-form textarea{
+  padding:14px;
+  border-radius:12px;
+  border:none;
+  background:#241f2c;
+  color:white;
+}
+.booking-form button{
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:var(--accent);
+  color:black;
+  cursor:pointer;
+  transition:.3s;
+}
+.booking-form button:hover{box-shadow:var(--glow);}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;}
+  .about-grid{grid-template-columns:1fr;}
+  .review-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <img src="secrect_cafe-removebg-preview.png" alt="Secret Crush Logo">
+  <span>Secret Crush Café</span>
+</div>
+
+<div class="hero">
+  <div class="hero-text">
+    <h1>The Secret Crush Café</h1>
+    <p>A premium café experience crafted for romance, calm evenings, and unforgettable moments.</p>
+    <a href="#menu" class="btn">View Menu</a>
+  </div>
+  <div class="hero-img"></div>
+</div>
+
+<section id="about" class="about">
+  <div class="about-grid">
+    <div>
+      <h2>Our Philosophy</h2>
+      <p style="color:var(--muted);max-width:420px;">
+        We believe coffee is not a drink, it is a mood. Every element here is designed to slow you down and make you feel present.
+      </p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4">
+  </div>
+</section>
+
+<section id="menu">
+  <h2>Signature Creations</h2>
+  <div class="menu-grid">
+    <div class="menu-item"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93"><div><h4>Rose Latte</h4><p class="price">₹260</p></div></div>
+    <div class="menu-item"><img src="https://images.unsplash.com/photo-1498804103079-a6351b050096"><div><h4>Velvet Chocolate</h4><p class="price">₹300</p></div></div>
+    <div class="menu-item"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836"><div><h4>Caramel Dessert</h4><p class="price">₹340</p></div></div>
+  </div>
+</section>
+
+<section id="experience" class="experience">
+  <div class="experience-box">
+    <h2>Private Evenings & Celebrations</h2>
+    <p style="color:var(--muted);max-width:480px;">
+      From romantic candle-light dinners to exclusive night parties, we curate private experiences just for you.
+    </p>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>Moments</h2>
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0">
+    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348">
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4">
+    <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814">
+    <img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9">
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5">
+  </div>
+</section>
+
+<section id="review" class="review">
+  <div class="review-grid">
+    <div>
+      <h2>Share Your Experience</h2>
+      <div class="stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p style="color:var(--muted);margin-top:20px;">Tap stars to rate us.</p>
+    </div>
+
+    <form class="review-form">
+      <input type="text" placeholder="Your Name">
+      <textarea placeholder="Write your experience..."></textarea>
+      <button>Submit Review</button>
+    </form>
+  </div>
+</section>
+
+<section id="booking" class="booking">
+  <h2>Reserve Your Experience</h2>
+  <form class="booking-form">
+    <input type="text" placeholder="Name">
+    <input type="email" placeholder="Email">
+    <input type="date">
+    <textarea placeholder="Message"></textarea>
+    <button>Submit Request</button>
+  </form>
+</section>
+
+<script>
+const stars = document.querySelectorAll('.stars span');
+stars.forEach((star,i)=>{
+  star.addEventListener('click',()=>{
+    stars.forEach(s=>s.classList.remove('active'));
+    for(let j=0;j<=i;j++){stars[j].classList.add('active');}
+  });
+});
+</script>
+
+</body>
+</html>
